@@ -1,0 +1,302 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* COLORES */
+:root {
+  --bg1: #ffe4ec;
+  --bg2: #ffd1dc;
+  --bg3: #fff6f8;
+  --pink: #ff6f91;
+  --red: #ff4d6d;
+  --text: #5a2b3b;
+}
+
+/* FONDO */
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, var(--bg3), var(--bg2), var(--bg1));
+}
+
+/* CORAZONES */
+#heart-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart {
+  position: absolute;
+  top: -40px;
+  color: var(--red);
+  font-size: 20px;
+  animation: fall linear forwards, sway ease-in-out infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes sway {
+  50% {
+    margin-left: 15px;
+  }
+}
+
+/* ESCENA */
+.scene {
+  position: relative;
+  z-index: 2;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.intro {
+  position: absolute;
+  top: 30px;
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: 2.5rem;
+  color: #8b2b4d;
+}
+
+.intro p {
+  opacity: 0.8;
+}
+
+/* FLOR */
+.flower-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-120vh);
+  opacity: 0;
+}
+
+.flower-wrapper.show {
+  opacity: 1;
+  animation: drop 1.5s forwards;
+}
+
+@keyframes drop {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.flower {
+  width: 220px;
+  height: 360px;
+  position: relative;
+  cursor: pointer;
+}
+
+/* CENTRO */
+.flower-center {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7a8, #ffd54d, #f9a602);
+  box-shadow: 0 0 25px rgba(255,200,0,0.6);
+  z-index: 3;
+}
+
+/* PETALOS */
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 75px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(#ffc1d6, #ff6f91);
+  transform-origin: center 90px;
+  transition: 1s;
+}
+
+.p1 { transform: translateX(-50%) rotate(0deg) translateY(-70px); }
+.p2 { transform: translateX(-50%) rotate(45deg) translateY(-70px); }
+.p3 { transform: translateX(-50%) rotate(90deg) translateY(-70px); }
+.p4 { transform: translateX(-50%) rotate(135deg) translateY(-70px); }
+.p5 { transform: translateX(-50%) rotate(180deg) translateY(-70px); }
+.p6 { transform: translateX(-50%) rotate(225deg) translateY(-70px); }
+.p7 { transform: translateX(-50%) rotate(270deg) translateY(-70px); }
+.p8 { transform: translateX(-50%) rotate(315deg) translateY(-70px); }
+
+.flower.bloom .petal {
+  opacity: 0;
+  transform: translateY(200px) rotate(360deg);
+}
+
+/* TALLO */
+.stem {
+  position: absolute;
+  left: 50%;
+  top: 150px;
+  width: 20px;
+  height: 200px;
+  transform: translateX(-50%);
+  background: linear-gradient(#2e9f4f, #6df08a);
+  border-radius: 20px;
+}
+
+/* HOJAS */
+.leaf {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  background: linear-gradient(#2f9b51, #8cff9a);
+  border-radius: 100px 0;
+}
+
+.leaf-left {
+  top: 200px;
+  left: 0;
+  transform: rotate(-30deg);
+}
+
+.leaf-right {
+  top: 240px;
+  right: 0;
+  transform: rotate(30deg);
+}
+
+/* ========================= */
+/* CARTA BONITA 💌 */
+/* ========================= */
+
+.letter-wrapper {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.letter-wrapper.show {
+  opacity: 1;
+  transform: scale(1);
+  transition: 0.8s;
+}
+
+.letter-card {
+  width: 90vw;
+  max-width: 500px;
+  height: 75vh;
+
+  background: linear-gradient(145deg, #fff0f5, #ffd9e3);
+  border-radius: 25px;
+
+  box-shadow: 0 20px 40px rgba(255, 100, 140, 0.3);
+
+  cursor: pointer;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: float 3s ease-in-out infinite;
+}
+
+/* efecto flotante */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* tapa de sobre */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: rgba(255,255,255,0.5);
+  backdrop-filter: blur(5px);
+  transition: 0.6s;
+}
+
+.tap-text {
+  font-size: 1.2rem;
+  color: #7a2440;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+}
+
+/* MENSAJE */
+.message-panel {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  overflow-y: auto;
+  opacity: 0;
+  transition: 0.6s;
+}
+
+.message-panel p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #5c2341;
+}
+
+/* abrir carta */
+.letter-card.open .envelope-front {
+  opacity: 0;
+}
+
+.letter-card.open .message-panel {
+  opacity: 1;
+}
+
+/* OCULTO */
+.hidden {
+  display: none;
+}
+/* ========================= */
+/* LLUVIA DE PALABRAS 💖 */
+/* ========================= */
+
+.word {
+  position: absolute;
+  top: -40px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ff4d6d;
+  opacity: 0.9;
+  pointer-events: none;
+
+  animation: wordFall linear forwards, sway ease-in-out infinite;
+}
+
+/* caída */
+@keyframes wordFall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* movimiento lateral */
+@keyframes sway {
+  50% {
+    margin-left: 20px;
+  }
+}

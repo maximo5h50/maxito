@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flor y Carta Animada</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <!-- Corazones -->
+  <div id="heart-layer" aria-hidden="true"></div>
+
+  <main class="scene">
+    <section class="intro">
+      <h1>Una sorpresa para vos</h1>
+      <p>Primero cae la lluvia de corazones, luego aparece la flor...</p>
+    </section>
+
+    <div class="flower-wrapper hidden" id="flowerWrapper">
+      <div class="flower" id="flower" aria-label="Flor interactiva" role="button" tabindex="0">
+        <div class="flower-center"></div>
+
+        <span class="petal p1"></span>
+        <span class="petal p2"></span>
+        <span class="petal p3"></span>
+        <span class="petal p4"></span>
+        <span class="petal p5"></span>
+        <span class="petal p6"></span>
+        <span class="petal p7"></span>
+        <span class="petal p8"></span>
+
+        <div class="stem"></div>
+        <div class="leaf leaf-left"></div>
+        <div class="leaf leaf-right"></div>
+      </div>
+      <p class="hint">Hacé click en la flor</p>
+    </div>
+
+    <div class="letter-wrapper hidden" id="letterWrapper">
+      <div class="letter-card" id="letterCard" role="button" tabindex="0" aria-label="Carta animada">
+        <div class="envelope-front">
+          <div class="envelope-triangle"></div>
+          <div class="stamp">❤</div>
+          <div class="tap-text">Tocá la carta</div>
+        </div>
+
+        <div class="message-panel">
+          <p id="messageText">Tocá la carta para abrir el mensaje</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
